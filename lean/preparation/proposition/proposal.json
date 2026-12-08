@@ -1,0 +1,81 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 0$, define the integer coordinates $a(n)$ and $b(n)$ in $\\mathbb{Z}[\\sqrt{-3}]$ by\n\n$$\n\\prod_{k=0}^{n}(1+k\\sqrt{-3})=a(n)+b(n)\\sqrt{-3}\n$$",
+      "id": "integer_coordinate",
+      "lean_fragment": "(∏ k ∈ Finset.range (n + 1), (⟨1, (k : ℤ)⟩ : ℤ√(-3))).im",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every prime $p\\equiv 1\\pmod{6}$, the following limit holds?\n\n$$\n\\lim_{n\\to\\infty}\\frac{v_p(b(n))}{n/(p-1)}=1\n$$",
+      "id": "split_prime_asymptotic",
+      "lean_fragment": "∀ p : ℕ, Nat.Prime p → p % 6 = 1 →\n    Filter.Tendsto\n      (fun n : ℕ =>\n        (padicValInt p (balaA363412ImaginaryCoordinate n) : ℝ) / ((n : ℝ) / ((p : ℝ) - 1)))\n      Filter.atTop (nhds 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e1a303e62b47fd1d7bbd73bde90c295b059dcbd9",
+  "reading": {
+    "en": {
+      "contribution": "Lean identifies the integer coefficient of √−3 and states the limiting quotient for each prime congruent to 1 modulo 6. The reflection congruences ensure the ordinary integer valuation is defined throughout the positive tail.",
+      "credit": "Peter Bala added this conjecture in A363412 revision 2 on June 1, 2023 at 09:17:13 EDT. Revisions 14 and 19 retain clause (ii). Victor H. Moll’s 2012 Conjecture 5.5 is the Gaussian integer analogue. The fixed TrureTuring reflection congruences give nonvanishing at positive indices.",
+      "motivation": "The conjecture specifies the leading growth rate of the valuation of the imaginary coordinate at each split prime.",
+      "statement": "For every integer $n\\ge 0$, define the integer coordinates $a(n)$ and $b(n)$ in $\\mathbb{Z}[\\sqrt{-3}]$ by\n\n$$\n\\prod_{k=0}^{n}(1+k\\sqrt{-3})=a(n)+b(n)\\sqrt{-3}\n$$\n\nThe OEIS entry A363412 writes $a(n)$ for the coefficient denoted by $b(n)$ here. With $\\sqrt{-3}=i\\sqrt{3}$, this coefficient is the imaginary part divided by $\\sqrt{3}$.\n\nIs it true that for every prime $p\\equiv 1\\pmod{6}$, the following limit holds?\n\n$$\n\\lim_{n\\to\\infty}\\frac{v_p(b(n))}{n/(p-1)}=1\n$$",
+      "title": "Peter Bala’s split-prime valuation conjecture for OEIS A363412"
+    },
+    "zh": {
+      "contribution": "Lean 提取 √−3 的整数系数，并对每个模 6 余 1 的素数陈述赋值商的极限。反射同余保证所有正下标处的通常整数赋值均有定义。",
+      "credit": "Peter Bala 于 2023 年 6 月 1 日 09:17:13 美东夏令时间在 A363412 第 2 版加入此猜想。第 14、19 版保留第 (ii) 条。Victor H. Moll 2012 年论文的猜想 5.5 给出高斯整数类比。正下标非零性来自固定 TrureTuring 反射同余。",
+      "motivation": "猜想给出了每个分裂素数处虚坐标赋值的增长主项。",
+      "statement": "对每个整数 $n\\ge 0$，在 $\\mathbb{Z}[\\sqrt{-3}]$ 中以如下乘积定义整数坐标 $a(n)$ 和 $b(n)$。\n\n$$\n\\prod_{k=0}^{n}(1+k\\sqrt{-3})=a(n)+b(n)\\sqrt{-3}\n$$\n\nOEIS A363412 把这里的系数 $b(n)$ 记为 $a(n)$。取 $\\sqrt{-3}=i\\sqrt{3}$ 时，该系数等于乘积的虚部除以 $\\sqrt{3}$。\n\n对每个满足 $p\\equiv 1\\pmod{6}$ 的素数 $p$，下列极限是否成立？\n\n$$\n\\lim_{n\\to\\infty}\\frac{v_p(b(n))}{n/(p-1)}=1\n$$",
+      "title": "Peter Bala 关于 OEIS A363412 分裂素数赋值的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-091826-2448-BalaA363412SplitPrimeValuations",
+  "review_scope": {
+    "boundary_cases": "b(0)=0 and b(1)=1. The positive indices form a tail in atTop, and the totalized n=0 value does not affect the limit.",
+    "correspondence": {
+      "conclusion": "For each specified prime p, the quotient of its valuation and n/(p−1) tends to 1.",
+      "correspondence": "Finset.range (n+1) includes both endpoints and .im returns the integer coordinate. padicValInt agrees with the ordinary valuation on nonzero integers for primes. Filter.Tendsto atTop (nhds 1) expresses the limit over the natural index tail.",
+      "definitions": "OEIS %N defines a(n) as the complex imaginary part divided by √3 of the product from k=0 to n. It equals the coefficient b(n) in ℤ[√−3].",
+      "hypotheses": "The prime predicate and the remainder test express p≡1 modulo 6. Reflection congruences and p>1 give a nonzero coordinate and positive denominator on the positive index tail.",
+      "reviewer": "site-review-iKukqjsFXG9PbfDVV67b1DLb-FHNkjlMqKQ8qOskkH0",
+      "scope": "The entire A363412 split-prime asymptotic clause (ii). The 2-adic clause, classifications, real-coordinate analogue and exact 3-adic statements are distinct subquestions.",
+      "source_statement": "OEIS A363412 revision 19, %C clause (ii): “for prime p == 1 (mod 6), the p-adic valuation v_p(a(n)) ~ n/(p - 1) as n -> oo.” The same clause was inserted in revision 2 by Peter Bala."
+    },
+    "dependencies": "A363412 %N, %C and %O identify the statement and scope. The fixed TrureTuring reflection_congruences establish nonvanishing on the positive tail.",
+    "domains": "Natural prime and index variables, signed integer coordinates, natural-valued valuations and a real quotient.",
+    "nonvacuity": "p=7 satisfies the prime hypotheses. For every admitted p, the quotient is defined by ordinary valuation and division at every positive index.",
+    "preparer": "site-publication-e1a303e62b47fd1d7bbd73bde90c295b059dcbd9",
+    "reviewer": "site-review-iKukqjsFXG9PbfDVV67b1DLb-FHNkjlMqKQ8qOskkH0",
+    "source_sha256": "e05c59180e6ca3462e6850ca69bfcb3e8881731e3ecc0944c89c00dda4b72590",
+    "target_digest": "6732a4bb02a5d2f61a3d48231784963817e6bf614bb7bec85a52c615ba8dcd8f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS A363412 rev. 19, COMMENT (%C), part (ii) immediately after “Moll's conjecture 5.5 extends to this sequence and takes the form”. See NAME (%N) for the sequence and OFFSET (%O 0,3) for the initial index.",
+    "path": "README.md",
+    "prior_credit": "Peter Bala posed the A363412 asymptotic. Victor H. Moll’s Conjecture 5.5 concerns the signed real coordinate of a Gaussian integer product. TrureTuring’s reflection congruences imply nonvanishing of b(n) for every positive n.",
+    "revision": "e1a303e62b47fd1d7bbd73bde90c295b059dcbd9",
+    "sha256": "e05c59180e6ca3462e6850ca69bfcb3e8881731e3ecc0944c89c00dda4b72590"
+  },
+  "source_digest": "e05c59180e6ca3462e6850ca69bfcb3e8881731e3ecc0944c89c00dda4b72590",
+  "sources": {
+    "README.md": {
+      "sha256": "e05c59180e6ca3462e6850ca69bfcb3e8881731e3ecc0944c89c00dda4b72590"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.Zsqrtd.Basic\nimport Mathlib.NumberTheory.Padics.PadicVal.Basic\nimport Mathlib.Topology.Instances.Real.Lemmas\n\n/-- The coefficient of `√(-3)` in the product over `0 ≤ k ≤ n`, OEIS A363412. -/\ndef balaA363412ImaginaryCoordinate (n : ℕ) : ℤ :=\n  (∏ k ∈ Finset.range (n + 1), (⟨1, (k : ℤ)⟩ : ℤ√(-3))).im\n\n/-- The split-prime asymptotic in part (ii) of Bala's adaptation of Moll's Conjecture 5.5. -/\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, Nat.Prime p → p % 6 = 1 →\n    Filter.Tendsto\n      (fun n : ℕ =>\n        (padicValInt p (balaA363412ImaginaryCoordinate n) : ℝ) / ((n : ℝ) / ((p : ℝ) - 1)))\n      Filter.atTop (nhds 1)\n",
+    "state": "preparing",
+    "target_digest": "6732a4bb02a5d2f61a3d48231784963817e6bf614bb7bec85a52c615ba8dcd8f"
+  },
+  "target_id": "proposition"
+}

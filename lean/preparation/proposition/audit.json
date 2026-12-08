@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=0 the only factor is the unit (1,0). Direct multiplication at n=1,2,3 gives imaginary coefficients 1,3,−12.",
+      "clause": "integer_coordinate",
+      "conclusion": "The extracted coordinate equals the A363412 sequence, written a(n) by OEIS and b(n) in the manuscript.",
+      "definitions": "The pair (1,k) represents 1+k√−3. For the product pair (a,b), the projection .im returns the integer coefficient b. Under √−3 = i√3 its complex imaginary part is b√3.",
+      "dependencies": "OEIS A363412 %N and offset 0 in %O. Mathlib's Zsqrtd multiplication supplies the basis relation. The target coordinate is definitionally equal to TrureTuring's BalaA363411.b.",
+      "hypotheses": "The product lies in the commutative quadratic integer ring ℤ√(-3), where the square of the second basis element is −3 and pair coordinates are integers.",
+      "nonvacuity": "The finite product is defined at every natural index. Its first terms include positive and negative coefficients, both in the domain of the integer valuation.",
+      "quantifiers": "For every natural index n the product runs over exactly the natural k with 0 ≤ k ≤ n, since Finset.range (n+1) consists of k < n+1.",
+      "scope_and_credit": "Peter Bala defines this coordinate in A363412. A363411 uses the real coordinate of the same product.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the coordinate and normalizing factor are zero. The Lean expression is total, and the set of indices n>0 is eventually all indices at atTop, so its value at zero has no effect on convergence.",
+      "clause": "split_prime_asymptotic",
+      "conclusion": "The real quotient v_p(b(n))/(n/(p−1)) tends to 1 at atTop, precisely the rate in clause (ii).",
+      "definitions": "For p prime and z≠0, padicValInt p z is the largest e with p^e dividing z. Lean casts the valuation, n and p to ℝ and expresses asymptotic equivalence as the quotient tending to 1.",
+      "dependencies": "A363412 %C clause (ii), Mathlib padicValInt and atTop, and BalaA363412.reflection_congruences at TrureTuring commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "hypotheses": "Prime p with p % 6 = 1 gives p>1. For n>0 the normalizing factor n/(p−1) is positive, and the valuation argument is nonzero. To see the latter, if b(n)=0, the pinned reflection congruences imply 3n∣n(n+1) and 3(n+1)∣n(n+1). Cancellation implies that both consecutive indices are divisible by 3.",
+      "nonvacuity": "The prime 7 is admitted by the hypothesis. The positive indices form an unbounded tail, and all quotients on that tail have a nonzero valuation argument and a positive denominator.",
+      "quantifiers": "For every natural prime p with remainder 1 modulo 6, p is fixed and n then tends to infinity. The convergence threshold for n may depend on p.",
+      "scope_and_credit": "This is the unbounded split-prime clause (ii) written by Peter Bala. The separate 2-adic clause (i), exact Type 2 classification, Type 3 discussion and the 3-adic formulas have their own hypotheses or conclusions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8f963fc8bfdee85832ab1fcab063a1b6a4be7c781abdae30f83c0e6cbf7ee3ff",
+  "repository": "lean4human/L4H-20261208-091826-2448-BalaA363412SplitPrimeValuations",
+  "reviewer_operation": "site-review-iKukqjsFXG9PbfDVV67b1DLb-FHNkjlMqKQ8qOskkH0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Revision 2 of OEIS A363412 attributes clause (ii) to Peter Bala in 2023, and revisions 14 and 19 preserve it. The name and offset specify the complete indexed sequence, and the cited comment supplies the prime range and asymptotic formula. The extracted integer coordinate and real-valued limiting quotient agree with the source under the ordinary valuation on all positive indices. The fixed reflection congruences imply that every positive coordinate is nonzero, so the totalized zero-index term has no effect on the limit. Moll’s 2012 paper is the source of the Gaussian integer analogy.",
+  "source_digest": "e05c59180e6ca3462e6850ca69bfcb3e8881731e3ecc0944c89c00dda4b72590",
+  "target_id": "proposition"
+}
