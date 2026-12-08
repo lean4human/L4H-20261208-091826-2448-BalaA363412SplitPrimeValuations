@@ -24,6 +24,30 @@
           "value": "这条猜想给出了二次域中每个分裂素数对应的整数坐标赋值的精确增长主项。"
         }
       },
+      "review": {
+        "boundary_cases": "b(0)=0 and b(1)=1. The positive indices form a tail in atTop, and the totalized n=0 value does not affect the limit.",
+        "correspondence": {
+          "conclusion": "For each specified prime p, the quotient of its valuation and n/(p−1) tends to 1.",
+          "correspondence": "Finset.range (n+1) includes both endpoints and .im returns the integer coordinate. padicValInt agrees with the ordinary valuation on nonzero integers for primes. Filter.Tendsto atTop (nhds 1) expresses the limit over the natural index tail.",
+          "definitions": "OEIS %N defines a(n) as the complex imaginary part divided by √3 of the product from k=0 to n. It equals the coefficient b(n) in ℤ[√−3].",
+          "hypotheses": "The prime predicate and the remainder test express p≡1 modulo 6. Reflection congruences and p>1 give a nonzero coordinate and positive denominator on the positive index tail.",
+          "reviewer": "site-review-iKukqjsFXG9PbfDVV67b1DLb-FHNkjlMqKQ8qOskkH0",
+          "scope": "The entire A363412 split-prime asymptotic clause (ii). The 2-adic clause, classifications, real-coordinate analogue and exact 3-adic statements are distinct subquestions.",
+          "source_statement": "OEIS A363412 revision 19, %C clause (ii): “for prime p == 1 (mod 6), the p-adic valuation v_p(a(n)) ~ n/(p - 1) as n -> oo.” The same clause was inserted in revision 2 by Peter Bala."
+        },
+        "dependencies": "A363412 %N, %C and %O identify the statement and scope. The fixed TrureTuring reflection_congruences establish nonvanishing on the positive tail.",
+        "domains": "Natural prime and index variables, signed integer coordinates, natural-valued valuations and a real quotient.",
+        "evidence": {
+          "audit_sha256": "5acb2950a9300c6c6de31589ad8d339caf80c97a1294de746585d1b387d0f543",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8f963fc8bfdee85832ab1fcab063a1b6a4be7c781abdae30f83c0e6cbf7ee3ff"
+        },
+        "nonvacuity": "p=7 satisfies the prime hypotheses. For every admitted p, the quotient is defined by ordinary valuation and division at every positive index.",
+        "preparer": "site-publication-e1a303e62b47fd1d7bbd73bde90c295b059dcbd9",
+        "reviewer": "site-review-iKukqjsFXG9PbfDVV67b1DLb-FHNkjlMqKQ8qOskkH0",
+        "source_sha256": "e05c59180e6ca3462e6850ca69bfcb3e8881731e3ecc0944c89c00dda4b72590",
+        "target_digest": "6732a4bb02a5d2f61a3d48231784963817e6bf614bb7bec85a52c615ba8dcd8f"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "e1a303e62b47fd1d7bbd73bde90c295b059dcbd9",
         "sha256": "e05c59180e6ca3462e6850ca69bfcb3e8881731e3ecc0944c89c00dda4b72590"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6732a4bb02a5d2f61a3d48231784963817e6bf614bb7bec85a52c615ba8dcd8f"
     }
   }
