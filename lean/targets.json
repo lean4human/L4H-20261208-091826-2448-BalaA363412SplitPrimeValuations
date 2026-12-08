@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-091826-2448-BalaA363412SplitPrimeValuations",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 0$, define the integer coordinates $a(n)$ and $b(n)$ in $\\mathbb{Z}[\\sqrt{-3}]$ by\n\n$$\n\\prod_{k=0}^{n}(1+k\\sqrt{-3})=a(n)+b(n)\\sqrt{-3}\n$$\n\nThe OEIS entry A363412 writes $a(n)$ for the coefficient denoted by $b(n)$ here. With $\\sqrt{-3}=i\\sqrt{3}$, this coefficient is the imaginary part divided by $\\sqrt{3}$.\n\nIs it true that for every prime $p\\equiv 1\\pmod{6}$, the following limit holds?\n\n$$\n\\lim_{n\\to\\infty}\\frac{v_p(b(n))}{n/(p-1)}=1\n$$",
+          "title": "Peter Bala’s split-prime valuation conjecture for OEIS A363412",
+          "value": "The conjecture specifies the leading coefficient of growth of the integer coordinate’s valuation at each prime that splits in the quadratic field."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 0$，在 $\\mathbb{Z}[\\sqrt{-3}]$ 中以如下乘积定义整数坐标 $a(n)$ 和 $b(n)$。\n\n$$\n\\prod_{k=0}^{n}(1+k\\sqrt{-3})=a(n)+b(n)\\sqrt{-3}\n$$\n\nOEIS A363412 把这里的系数 $b(n)$ 记为 $a(n)$。取 $\\sqrt{-3}=i\\sqrt{3}$ 时，该系数等于乘积的虚部除以 $\\sqrt{3}$。\n\n对每个满足 $p\\equiv 1\\pmod{6}$ 的素数 $p$，下列极限是否成立？\n\n$$\n\\lim_{n\\to\\infty}\\frac{v_p(b(n))}{n/(p-1)}=1\n$$",
+          "title": "Peter Bala 关于 OEIS A363412 分裂素数赋值的猜想",
+          "value": "这条猜想给出了二次域中每个分裂素数对应的整数坐标赋值的精确增长主项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "OEIS A363412 rev. 19, COMMENT (%C), part (ii) immediately after “Moll's conjecture 5.5 extends to this sequence and takes the form”. See NAME (%N) for the sequence and OFFSET (%O 0,3) for the initial index.",
+        "path": "README.md",
+        "prior_credit": "Peter Bala posed the A363412 asymptotic. Victor H. Moll’s Conjecture 5.5 concerns the signed real coordinate of a Gaussian integer product. TrureTuring’s reflection congruences imply nonvanishing of b(n) for every positive n.",
+        "revision": "e1a303e62b47fd1d7bbd73bde90c295b059dcbd9",
+        "sha256": "e05c59180e6ca3462e6850ca69bfcb3e8881731e3ecc0944c89c00dda4b72590"
+      },
+      "state": "preparing",
+      "target_digest": "6732a4bb02a5d2f61a3d48231784963817e6bf614bb7bec85a52c615ba8dcd8f"
+    }
+  }
 }
